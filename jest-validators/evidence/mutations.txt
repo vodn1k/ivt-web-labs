@@ -1,0 +1,165 @@
+email_skip_format: exit=1
+FAIL ./validators.test.js
+  ● isValidEmail › accepts local part, domain and dot
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      2 |
+      3 | describe('isValidEmail', () => {
+    > 4 |   test('accepts local part, domain and dot', () => expect(isValidEmail('student@example.com')).toBeTruthy());
+        |                                                                                                ^
+      5 |   test('accepts plus and subdomain', () => expect(isValidEmail('a+b@mail.example.org')).toBe(true));
+      6 |   test('rejects missing domain dot', () => expect(isValidEmail('student@example')).toBeFalsy());
+      7 |   test('rejects empty local part', () => expect(isValidEmail('@example.com')).toBe(false));
+
+      at Object.toBeTruthy (validators.test.js:4:96)
+
+  ● isValidEmail › accepts plus and subdomain
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      3 | describe('isValidEmail', () => {
+      4 |   test('accepts local part, domain and dot', () => expect(isValidEmail('student@example.com')).toBeTruthy());
+    > 5 |   test('accepts plus and subdomain', () => expect(isValidEmail('a+b@mail.example.org')).toBe(true));
+        |                                                                                         ^
+      6 |   test('rejects missing domain dot', () => expect(isValidEmail('student@example')).toBeFalsy());
+      7 |   test('rejects empty local part', () => expect(isValidEmail('@example.com')).toBe(false));
+      8 |   test('rejects spaces and two @', () => {
+
+      at Object.toBe (validators.test.js:5:89)
+
+  ● validateUser › accepts valid registration
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 4
+
+      Object {
+    -   "errors": Array [],
+    -   "isValid": true,
+    +   "errors": Array [
+    +     "Некорректный email",
+    +   ],
+    +   "isValid": false,
+      }
+
+      30 | });
+      31 | describe('validateUser', () => {
+    > 32 |   test('accepts valid registration', () => expect(validateUser({email:'student@example.com',password:'abc12345',age:18})).toEqual({isValid:true,errors:[]}));
+         |                                                                                                                           ^
+      33 |   test('returns all errors in field order', () => expect(validateUser({email:'student',password:'123',age:10})).toEqual({isValid:false,errors:['Некорректный email','Некорректный пароль','Некорректный возраст']}));
+      34 |   test.each([null, undefined, [], 42, {}])('rejects missing fields in %p', input => expect(validateUser(input).errors).toHaveLength(3));
+      35 |   test('returns only the failed field', () => expect(validateUser({email:'a@b.com',password:'abcdefgh',age:14})).toEqual({isValid:false,errors:['Некорректный пароль']}));
+
+      at Object.toEqual (validators.test.js:32:123)
+
+  ● validateUser › returns only the failed field
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Object {
+        "errors": Array [
+    +     "Некорректный email",
+          "Некорректный пароль",
+        ],
+        "isValid": false,
+      }
+
+      33 |   test('returns all errors in field order', () => expect(validateUser({email:'student',password:'123',age:10})).toEqual({isValid:false,errors:['Некорректный email','Некорректный пароль','Некорректный возраст']}));
+      34 |   test.each([null, undefined, [], 42, {}])('rejects missing fields in %p', input => expect(validateUser(input).errors).toHaveLength(3));
+    > 35 |   test('returns only the failed field', () => expect(validateUser({email:'a@b.com',password:'abcdefgh',age:14})).toEqual({isValid:false,errors:['Некорректный пароль']}));
+         |                                                                                                                  ^
+      36 | });
+      37 |
+
+      at Object.toEqual (validators.test.js:35:114)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 40 passed, 44 total
+Snapshots:   0 total
+Time:        0.212 s
+Ran all test suites.
+
+
+password_boundary: exit=1
+FAIL ./validators.test.js
+  ● isValidPassword › rejects seven characters
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      15 | describe('isValidPassword', () => {
+      16 |   test('accepts eight characters with letter and digit', () => expect(isValidPassword('abc12345')).toBeTruthy());
+    > 17 |   test('rejects seven characters', () => expect(isValidPassword('abc1234')).toBe(false));
+         |                                                                             ^
+      18 |   test('rejects digits only', () => expect(isValidPassword('12345678')).toBeFalsy());
+      19 |   test('rejects letters only', () => expect(isValidPassword('abcdefgh')).toBe(false));
+      20 |   test('accepts Cyrillic letter and digit', () => expect(isValidPassword('пароль12')).toBe(true));
+
+      at Object.toBe (validators.test.js:17:77)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 43 passed, 44 total
+Snapshots:   0 total
+Time:        0.142 s, estimated 1 s
+Ran all test suites.
+
+
+age_boundary: exit=1
+FAIL ./validators.test.js
+  ● isValidAge › accepts lower boundary
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      22 | });
+      23 | describe('isValidAge', () => {
+    > 24 |   test('accepts lower boundary', () => expect(isValidAge(14)).toBeTruthy());
+         |                                                               ^
+      25 |   test('accepts upper boundary', () => expect(isValidAge(120)).toBe(true));
+      26 |   test('rejects below lower boundary', () => expect(isValidAge(13)).toBeFalsy());
+      27 |   test('rejects above upper boundary', () => expect(isValidAge(121)).toBe(false));
+
+      at Object.toBeTruthy (validators.test.js:24:63)
+
+  ● validateUser › returns only the failed field
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Object {
+        "errors": Array [
+          "Некорректный пароль",
+    +     "Некорректный возраст",
+        ],
+        "isValid": false,
+      }
+
+      33 |   test('returns all errors in field order', () => expect(validateUser({email:'student',password:'123',age:10})).toEqual({isValid:false,errors:['Некорректный email','Некорректный пароль','Некорректный возраст']}));
+      34 |   test.each([null, undefined, [], 42, {}])('rejects missing fields in %p', input => expect(validateUser(input).errors).toHaveLength(3));
+    > 35 |   test('returns only the failed field', () => expect(validateUser({email:'a@b.com',password:'abcdefgh',age:14})).toEqual({isValid:false,errors:['Некорректный пароль']}));
+         |                                                                                                                  ^
+      36 | });
+      37 |
+
+      at Object.toEqual (validators.test.js:35:114)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 42 passed, 44 total
+Snapshots:   0 total
+Time:        0.136 s, estimated 1 s
+Ran all test suites.

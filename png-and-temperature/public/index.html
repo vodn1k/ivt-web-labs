@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Размер PNG</title>
+<link rel="stylesheet" href="/app.css">
+<body><main>
+  <nav><a href="/" aria-current="page">Размер PNG</a><a href="/lab5">Температура</a></nav>
+  <h1>Размер PNG</h1>
+  <p>Выберите изображение PNG до 8 МиБ. Сервер прочитает его ширину и высоту.</p>
+  <form id="image-form">
+    <label for="image">Изображение</label>
+    <input id="image" type="file" name="image" accept="image/png" required>
+    <button type="submit">Проверить размер</button>
+  </form>
+  <output id="image-result" role="status" aria-live="polite"></output>
+  <img id="preview" alt="Загруженное изображение" hidden>
+  <footer>© Каменский Ярослав, 2026</footer>
+</main><script type="module" src="/app.js"></script></body>
+</html>

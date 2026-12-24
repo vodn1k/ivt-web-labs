@@ -1,0 +1,31 @@
+✔ positive and negative perfect Pearson both produce 1 (1.930042ms)
+✔ zero and intermediate correlations use three digits without rounding (4.389375ms)
+✔ constant, unequal and undersized series have no defined correlation (0.780625ms)
+✔ malformed integer values or missing series are errors, no unsafe parsing (1.402458ms)
+✔ counts differing ASCII positions, returns fixed login (2.047833ms)
+✔ UTF16 code units are the documented positions (2.188208ms)
+✔ rejects nonstrings and unequal UTF16 lengths (1.656708ms)
+✔ matches the pictured system: 2x+3y=18, 4x-5y=-8 (1.60625ms)
+✔ ordinary fractional and negative solutions satisfy both original equations (0.611458ms)
+✔ distinguishes dependent, inconsistent, and entirely zero equations (1.252542ms)
+✔ button writes results to required inputs and clears stale answers for invalid/singular data (0.514834ms)
+✔ rejects nonfinite or missing coefficients (0.377917ms)
+✔ task 6 computes total energy, whole portions and remainder exactly (3.111084ms)
+✔ encodes adjacent runs with count including one (1.236333ms)
+✔ empty, singleton and separated repetitions (0.797417ms)
+✔ long runs retain multi-digit counts (0.802042ms)
+✔ supports Unicode code points and rejects nonstrings (0.897584ms)
+✔ numeric ascending order differs from lexicographic order (4.384416ms)
+✔ negative values, zero, fractions and duplicates are retained (0.360667ms)
+✔ encoded URL and empty/single arrays (1.332166ms)
+✔ invalid JSON or nonnumber arrays produce explicit error title (1.636167ms)
+✔ two ternary operators on a single line with the second nested in operand three (0.379166ms)
+✔ boundary ages 17, 18 and 19 return exactly the required strings (1.136583ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.0475

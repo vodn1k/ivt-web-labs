@@ -1,0 +1,22 @@
+{
+  "name": "jest-validators-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:cov": "jest --coverage"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "validators.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 90
+      }
+    }
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

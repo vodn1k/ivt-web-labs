@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1153319</title>
+  <style>
+    body { font: 20px system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    input { font: inherit; width: 100px; padding: 8px; }
+    .equation { margin: 20px 0; white-space: nowrap; }
+    button { font: inherit; padding: 10px 20px; cursor: pointer; }
+    #status { min-height: 2em; }
+  </style>
+</head>
+<body>
+  <h4>1153319</h4>
+  <h1>Решение системы методом Крамера</h1>
+  <p>Введите шесть коэффициентов в порядке строк системы.</p>
+  <div class="equation">
+    <input id="n1" type="number" step="any" value="2" aria-label="Коэффициент x первой строки"> x +
+    <input id="n2" type="number" step="any" value="3" aria-label="Коэффициент y первой строки"> y =
+    <input id="n3" type="number" step="any" value="18" aria-label="Правая часть первой строки">
+  </div>
+  <div class="equation">
+    <input id="n4" type="number" step="any" value="4" aria-label="Коэффициент x второй строки"> x +
+    <input id="n5" type="number" step="any" value="-5" aria-label="Коэффициент y второй строки"> y =
+    <input id="n6" type="number" step="any" value="-8" aria-label="Правая часть второй строки">
+  </div>
+  <button id="bt" type="button">Вычислить</button>
+  <p>
+    <label>x = <input id="result1" type="number" step="any" readonly></label>
+    <label>y = <input id="result2" type="number" step="any" readonly></label>
+  </p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script>
+    /** Solve ax + by = c, dx + ey = f by Cramer's rule. */
+    function solveSystem(values) {
+      if (values.length !== 6 || !values.every(Number.isFinite)) {
+        throw new TypeError('Введите шесть конечных чисел.');
+      }
+      const [a, b, c, d, e, f] = values;
+      const determinant = a * e - b * d;
+      const dx = c * e - b * f;
+      const dy = a * f - c * d;
+      if (![determinant, dx, dy].every(Number.isFinite)) {
+        throw new RangeError('Коэффициенты слишком велики для вычисления.');
+      }
+      if (determinant === 0) {
+        const impossibleRow = (a === 0 && b === 0 && c !== 0)
+          || (d === 0 && e === 0 && f !== 0);
+        return { kind: impossibleRow || dx !== 0 || dy !== 0 ? 'none' : 'infinite' };
+      }
+      const x = dx / determinant;
+      const y = dy / determinant;
+      if (![x, y].every(Number.isFinite)) {
+        throw new RangeError('Результат выходит за диапазон чисел.');
+      }
+      return { kind: 'unique', x, y };
+    }
+
+    document.getElementById('bt').addEventListener('click', function () {
+      const result1 = document.getElementById('result1');
+      const result2 = document.getElementById('result2');
+      const status = document.getElementById('status');
+      result1.value = '';
+      result2.value = '';
+      try {
+        const raw = [1, 2, 3, 4, 5, 6]
+          .map(i => document.getElementById('n' + i).value);
+        if (raw.some(value => value.trim() === '')) {
+          throw new TypeError('Введите шесть конечных чисел.');
+        }
+        const solution = solveSystem(raw.map(Number));
+        if (solution.kind === 'unique') {
+          result1.value = solution.x;
+          result2.value = solution.y;
+          status.textContent = 'Найдено единственное решение.';
+        } else {
+          status.textContent = solution.kind === 'none'
+            ? 'Решений нет.' : 'Бесконечно много решений.';
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

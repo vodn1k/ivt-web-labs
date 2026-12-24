@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>1153319</title></head>
+<body>
+  <h4>1153319</h4>
+  <h1>Числовая сортировка массива из URL</h1>
+  <p id="status">Добавьте к URL вопросительный знак и JSON массив, например ?[55,33,44].</p>
+  <script>
+    if (location.search.length > 1) {
+      try {
+        const values = JSON.parse(decodeURIComponent(location.search.slice(1)));
+        if (!Array.isArray(values) || !values.every(Number.isFinite)) {
+          throw new TypeError('Ожидается JSON массив конечных чисел.');
+        }
+        values.sort((a, b) => a - b);
+        document.title = values.toString();
+        document.getElementById('status').textContent = document.title;
+      } catch {
+        document.title = 'Ошибка входных данных';
+        document.getElementById('status').textContent = 'Ожидается JSON массив конечных чисел после знака вопроса.';
+      }
+    }
+  </script>
+</body>
+</html>

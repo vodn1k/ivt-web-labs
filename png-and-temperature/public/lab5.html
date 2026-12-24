@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевод температуры</title>
+<link rel="stylesheet" href="/app.css">
+<body><main>
+  <nav><a href="/">Размер PNG</a><a href="/lab5" aria-current="page">Температура</a></nav>
+  <h1>Перевод температуры</h1>
+  <p>Укажите значение и направление перевода между шкалами Цельсия и Фаренгейта.</p>
+  <form id="conversion-form">
+    <label for="direction">Направление</label>
+    <select id="direction" name="direction" required disabled></select>
+    <label for="value">Температура</label>
+    <input id="value" type="number" name="value" step="any" required>
+    <button type="submit" disabled>Перевести</button>
+  </form>
+  <output id="conversion-result" role="status" aria-live="polite"></output>
+  <footer>© Каменский Ярослав, 2026</footer>
+</main><script type="module" src="/app.js"></script></body>
+</html>

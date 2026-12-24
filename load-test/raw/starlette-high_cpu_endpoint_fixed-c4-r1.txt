@@ -1,0 +1,44 @@
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient).....done
+
+
+Server Software:        uvicorn
+Server Hostname:        127.0.0.1
+Server Port:            18811
+
+Document Path:          /high_cpu_endpoint_fixed
+Document Length:        93 bytes
+
+Concurrency Level:      4
+Time taken for tests:   3.785 seconds
+Complete requests:      24
+Failed requests:        0
+Total transferred:      5688 bytes
+HTML transferred:       2232 bytes
+Requests per second:    6.34 [#/sec] (mean)
+Time per request:       630.842 [ms] (mean)
+Time per request:       157.711 [ms] (mean, across all concurrent requests)
+Transfer rate:          1.47 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.0      0       0
+Processing:   161  589 105.1    622     695
+Waiting:      161  569 102.9    597     678
+Total:        161  589 105.1    622     695
+
+Percentage of the requests served within a certain time (ms)
+  50%    622
+  66%    623
+  75%    627
+  80%    629
+  90%    671
+  95%    672
+  98%    695
+  99%    695
+ 100%    695 (longest request)
+
+STDERR:

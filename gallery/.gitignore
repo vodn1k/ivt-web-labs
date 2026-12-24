@@ -1,0 +1,9 @@
+# © 2026 Каменский Ярослав Владиславович
+.venv/
+__pycache__/
+*.pyc
+.test-storage/
+data/
+.DS_Store
+
+.runtime/

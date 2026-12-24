@@ -1,0 +1,17 @@
+$ git commit --amend --no-edit
+
+> husky-eslint-lab@1.0.0 lint
+> eslint .
+
+[master aa7ca0f] Verify valid calculator passes pre-commit
+ Date: Mon Nov 9 15:26:40 2026 +0300
+ 7 files changed, 1201 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 .husky/pre-commit
+ create mode 100644 calc.js
+ create mode 100644 calc.test.js
+ create mode 100644 eslint.config.js
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+
+exit=0

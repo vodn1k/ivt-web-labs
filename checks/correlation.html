@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>1153319</title></head>
+<body>
+  <h4>1153319</h4>
+  <h1>Модуль коэффициента корреляции Пирсона</h1>
+  <p id="status">Передайте два ряда целых чисел: ?A=55,33,44&amp;B=21,32,43</p>
+  <script>
+    /** Parse explicitly named integer series without URL/searchParams objects. */
+    function readSeries(query, name) {
+      const entries = query.slice(1).split('&').map(part => part.split('='));
+      const matches = entries.filter(pair => pair[0] === name);
+      if (matches.length !== 1 || matches[0].length !== 2) {
+        throw new TypeError('Требуются два ряда A и B.');
+      }
+      const parts = decodeURIComponent(matches[0][1]).split(',');
+      if (!parts.every(part => /^[+-]?\d+$/.test(part))) {
+        throw new TypeError('Ряды должны содержать целые числа.');
+      }
+      const values = parts.map(Number);
+      if (!values.every(Number.isSafeInteger)) {
+        throw new TypeError('Целые числа выходят за точный диапазон Number.');
+      }
+      return values;
+    }
+
+    function absolutePearson(a, b) {
+      if (a.length !== b.length || a.length < 2) return null;
+      const meanA = a.reduce((sum, value) => sum + value, 0) / a.length;
+      const meanB = b.reduce((sum, value) => sum + value, 0) / b.length;
+      let covariance = 0;
+      let varianceA = 0;
+      let varianceB = 0;
+      for (let i = 0; i < a.length; i += 1) {
+        const da = a[i] - meanA;
+        const db = b[i] - meanB;
+        covariance += da * db;
+        varianceA += da * da;
+        varianceB += db * db;
+      }
+      if (varianceA === 0 || varianceB === 0) return null;
+      return Math.min(1, Math.abs(covariance / Math.sqrt(varianceA * varianceB)));
+    }
+
+    if (location.search.length > 1) {
+      try {
+        const value = absolutePearson(readSeries(location.search, 'A'), readSeries(location.search, 'B'));
+        if (value === null) {
+          document.title = 'Корреляция не определена';
+        } else if (1 - value < 4 * Number.EPSILON) {
+          document.title = '1';
+        } else {
+          document.title = (Math.trunc(value * 1000) / 1000).toFixed(3);
+        }
+        document.getElementById('status').textContent = document.title;
+      } catch {
+        document.title = 'Ошибка входных данных';
+        document.getElementById('status').textContent = document.title;
+      }
+    }
+  </script>
+</body>
+</html>

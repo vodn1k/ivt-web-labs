@@ -1,0 +1,12 @@
+$ npm test -- --runInBand
+
+> jest-validators-lab@1.0.0 test
+> jest --runInBand
+
+Test Suites: 1 passed, 1 total
+Tests:       44 passed, 44 total
+Snapshots:   0 total
+Time:        0.135 s, estimated 1 s
+Ran all test suites.
+
+exit=0

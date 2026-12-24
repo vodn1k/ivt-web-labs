@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">СВОИ ФАЙЛЫ / ЗАГРУЗКА</p><h1>Добавьте изображение<br>в коллекцию.</h1>
+<p class="lead">JPEG или PNG до 8 MiB и 2000 × 2000 px. Сервер проверит содержимое и сохранит заново как JPEG.</p>
+<div class="panel">{% if message %}<p class="error" role="alert">{{ message }}</p>{% endif %}
+<form method="POST" enctype="multipart/form-data">
+<label>Название<input id="name" name="name" maxlength="80" value="{{ name|default('') }}" placeholder="Заполнится после выбора файла"></label>
+<label>Файл<input id="image" name="image" type="file" accept="image/jpeg,image/png" required></label>
+<p class="hint">Буквы, цифры, пробелы, _ и -. Имя приводится к нижнему регистру, пробелы заменяются дефисами. Занятое имя не перезаписывается.</p>
+<button>Загрузить в галерею ↗</button>
+</form></div>
+<script src="{{ url_for('static',filename='upload.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,10 @@
+# © 2026 Каменский Ярослав Владиславович
+.venv
+__pycache__
+*.pyc
+.test-storage
+data
+.git
+tests
+
+.runtime/

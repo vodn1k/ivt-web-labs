@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">СОЗДАНО И ЗАГРУЖЕНО / КОЛЛЕКЦИЯ</p><h1>Галерея.</h1>
+<p class="lead">Готовые изображения из локального хранилища.</p>
+{% if images %}<div class="grid">{% for file in images %}<figure><a href="{{ url_for('image_file',filename=file) }}"><img src="{{ url_for('image_file',filename=file) }}" alt="{{ file }}" loading="lazy"></a><figcaption>{{ file }}</figcaption></figure>{% endfor %}</div>
+{% else %}<div class="panel"><h2>Пока пусто</h2><p>Создайте первое изображение или загрузите своё.</p><a href="{{ url_for('makeimage') }}">Перейти к форме ↗</a></div>{% endif %}
+{% endblock %}

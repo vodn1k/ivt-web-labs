@@ -1,0 +1,43 @@
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient).....done
+
+
+Server Software:        Python/3.12
+Server Hostname:        127.0.0.1
+Server Port:            18812
+
+Document Path:          /high_cpu_endpoint
+Document Length:        61 bytes
+
+Concurrency Level:      4
+Time taken for tests:   2.547 seconds
+Complete requests:      16
+Failed requests:        0
+Total transferred:      3520 bytes
+HTML transferred:       976 bytes
+Requests per second:    6.28 [#/sec] (mean)
+Time per request:       636.842 [ms] (mean)
+Time per request:       159.211 [ms] (mean, across all concurrent requests)
+Transfer rate:          1.35 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.1      0       0
+Processing:   159  547 173.7    635     641
+Waiting:      157  468 188.3    482     641
+Total:        159  548 173.7    635     641
+
+Percentage of the requests served within a certain time (ms)
+  50%    635
+  66%    637
+  75%    638
+  80%    638
+  90%    641
+  95%    641
+  98%    641
+  99%    641
+ 100%    641 (longest request)
+

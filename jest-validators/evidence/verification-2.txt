@@ -1,0 +1,18 @@
+$ npm run test:cov -- --runInBand
+
+> jest-validators-lab@1.0.0 test:cov
+> jest --coverage --runInBand
+
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |      100 |     100 |     100 |                   
+ validators.js |     100 |      100 |     100 |     100 |                   
+---------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       44 passed, 44 total
+Snapshots:   0 total
+Time:        0.105 s, estimated 1 s
+Ran all test suites.
+
+exit=0

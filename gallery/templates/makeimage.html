@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">FLASK + PILLOW / ГЕНЕРАЦИЯ</p><h1>Из текста<br>в изображение.</h1>
+<p class="lead">Задайте размер, добавьте надпись и получите готовый JPEG. Созданные изображения останутся в галерее.</p>
+<div class="panel">
+{% if message %}<p class="error" role="alert">message: "{{ message }}"</p>{% endif %}
+<form method="POST" enctype="application/x-www-form-urlencoded">
+<div class="row"><label>Ширина, px<input name="width" type="number" min="10" max="2000" value="{{ values.width }}" required></label>
+<label>Высота, px<input name="height" type="number" min="10" max="2000" value="{{ values.height }}" required></label></div>
+<label>Текст<textarea name="text" rows="3" maxlength="200">{{ values.text }}</textarea></label>
+<p class="hint">Размер от 10 до 2000 px по каждой стороне. Текст до 200 символов.</p>
+<button>Создать JPEG ↗</button>
+</form></div><p class="hint">При успехе сервер возвращает бинарные данные image/jpeg. Чтобы вернуться к форме, используйте кнопку «Назад» браузера.</p>
+{% endblock %}
